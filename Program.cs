@@ -35,7 +35,7 @@ public static class Logic
 
     private static void TestBitmapImage()
     {
-        var bImage = new BitmapImage("image.jpg");
+        using var bImage = new BitmapImage("image.jpg");
 
         bImage.SaveToFile("image2.jpg");
 
