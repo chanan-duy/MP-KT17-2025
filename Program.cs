@@ -33,12 +33,24 @@ public static class Logic
         Console.WriteLine($"count of names with \"1\" in it: {count}");
     }
 
+    private static void TestBitmapImage()
+    {
+        var bImage = new BitmapImage("image.jpg");
+
+        bImage.SaveToFile("image2.jpg");
+
+        Console.WriteLine("saved image");
+    }
+
     public static void Run()
     {
         TestFileReader();
         PrintNewLine();
 
         TestDatabaseConnection();
+        PrintNewLine();
+
+        TestBitmapImage();
         PrintNewLine();
     }
 }
