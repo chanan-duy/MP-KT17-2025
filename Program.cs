@@ -20,9 +20,25 @@ public static class Logic
         Console.WriteLine(content);
     }
 
+    private static void TestDatabaseConnection()
+    {
+        const string path = "testt.db";
+        using var dbConnection = new DatabaseConnection(path);
+
+        dbConnection.PopulateWithRandomData(23);
+
+        var names = dbConnection.RetrieveAllUsersNames();
+        var count = names.Count(x => x.Contains('1'));
+
+        Console.WriteLine($"count of names with \"1\" in it: {count}");
+    }
+
     public static void Run()
     {
         TestFileReader();
+        PrintNewLine();
+
+        TestDatabaseConnection();
         PrintNewLine();
     }
 }
